@@ -1,5 +1,3 @@
-// assets/js/chat.js
-
 const API_KEY = window.GEMINI_CONFIG?.apiKey || "";
 const DEFAULT_MODEL = window.GEMINI_CONFIG?.defaultModel || "gemini-2.5-flash";
 
