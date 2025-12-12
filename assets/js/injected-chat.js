@@ -222,3 +222,11 @@ async function callGeminiChat(modelId, contents, apiKey) {
   const partsOut = data?.candidates?.[0]?.content?.parts || [];
   return partsOut.map((p) => p.text || "").join("").trim();
 }
+
+document.querySelectorAll('.sidebar-icon').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.sidebar-icon')
+      .forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
