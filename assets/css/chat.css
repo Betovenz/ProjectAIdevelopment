@@ -1,0 +1,233 @@
+:root{
+  --bg:#050505;
+  --panel:#0b0b0b;
+  --border:#232323;
+  --text:#f3f4f6;
+  --muted:#9ca3af;
+
+  --user:#3b82f6;
+  --bot:#1f2937;
+
+  --composer-bg:#ffffff;
+  --composer-text:#111827;
+  --composer-muted:#9ca3af;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+.app{
+  height:100vh;
+  display:flex;
+  background:var(--panel);
+}
+
+/* Sidebar */
+.sidebar{
+  width:64px;
+  background:#000;
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:16px 0;
+  gap:14px;
+}
+.sidebar-icon{
+  width:34px;
+  height:34px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:transparent;
+  color:#6b7280;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* Main */
+.main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+
+/* Header */
+.header{
+  padding:28px 80px 8px 80px;
+}
+.title{
+  margin:0 0 12px 0;
+  font-size:40px;
+  letter-spacing:.2px;
+}
+.model-select{
+  background:#111827;
+  color:#e5e7eb;
+  border-radius:999px;
+  border:1px solid var(--border);
+  padding:8px 12px;
+  font-size:13px;
+}
+
+/* Messages */
+.messages{
+  flex:1;
+  overflow:auto;
+  padding:10px 80px 170px 80px; /* เผื่อที่ให้ input fixed */
+}
+.message{
+  display:flex;
+  margin:10px 0;
+}
+.message.user{justify-content:flex-end}
+.message.bot{justify-content:flex-start}
+
+.bubble{
+  max-width:680px;
+  border-radius:18px;
+  padding:10px 12px;
+  font-size:14px;
+  line-height:1.45;
+  white-space:pre-wrap;
+  word-wrap:break-word;
+}
+.message.user .bubble{background:rgba(59,130,246,.22)}
+.message.bot  .bubble{background:rgba(31,41,55,.9)}
+
+.bubble .text{margin:0}
+.bubble .images{
+  margin-top:8px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.bubble .images img{
+  width:260px;
+  max-width:100%;
+  border-radius:14px;
+  display:block;
+}
+
+/* Composer (fixed bottom) */
+.input-wrapper{
+  position:fixed;
+  left:64px; /* ชดเชย sidebar */
+  right:0;
+  bottom:0;
+  padding:18px 80px 24px 80px;
+  pointer-events:none;
+}
+.composer{
+  pointer-events:auto;
+  max-width:980px;
+  margin:0 auto;
+  background:var(--composer-bg);
+  color:var(--composer-text);
+  border-radius:32px;
+  box-shadow:0 0 0 1px rgba(15,23,42,.10);
+  padding:10px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+/* แถวรูปแนบ: ปกติซ่อน */
+.attachment-preview{
+  display:none;
+  gap:8px;
+  align-items:center;
+  overflow-x:auto;
+  padding:0 6px;
+}
+.composer.has-attachments .attachment-preview{
+  display:flex;
+  min-height:54px;
+}
+
+/* thumbnail */
+.attachment-thumb{
+  position:relative;
+  width:46px;
+  height:46px;
+  border-radius:12px;
+  overflow:hidden;
+  flex:0 0 auto;
+}
+.attachment-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.attachment-remove{
+  position:absolute;
+  top:2px;
+  right:2px;
+  width:18px;
+  height:18px;
+  border-radius:999px;
+  background:rgba(0,0,0,.75);
+  color:#fff;
+  font-size:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  line-height:1;
+}
+
+/* row */
+.composer-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  height:44px;
+}
+.icon-btn{
+  width:40px;
+  height:40px;
+  border-radius:999px;
+  border:none;
+  background:#f3f4f6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  font-size:18px;
+}
+#user-input{
+  flex:1;
+  border:none;
+  outline:none;
+  background:transparent;
+  color:var(--composer-text);
+  font-size:16px;
+}
+#user-input::placeholder{color:var(--composer-muted)}
+.send-btn{
+  width:46px;
+  height:46px;
+  border-radius:999px;
+  border:none;
+  background:#111827;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  font-size:18px;
+}
+.send-btn:disabled{opacity:.45;cursor:default}
+
+@media (max-width:900px){
+  .header{padding:22px 18px 8px 18px}
+  .messages{padding:10px 18px 170px 18px}
+  .input-wrapper{padding:14px 18px 18px 18px}
+  .input-wrapper{left:64px}
+}

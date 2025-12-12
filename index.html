@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ตัวช่วยคิด Prompt</title>
+  <link rel="stylesheet" href="assets/css/chat.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="เมนูด้านซ้าย">
+      <button class="sidebar-icon" type="button" title="เมนู 1">◎</button>
+      <button class="sidebar-icon" type="button" title="เมนู 2">☻</button>
+      <button class="sidebar-icon" type="button" title="เมนู 3">⋮</button>
+    </aside>
+
+    <main class="main">
+      <header class="header">
+        <h1 class="title">ตัวช่วยคิดPrompt</h1>
+
+        <select id="model-select" class="model-select" aria-label="เลือกโมเดล">
+          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+          <option value="gemini-flash-latest">gemini-flash-latest</option>
+        </select>
+      </header>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+
+      <div class="input-wrapper">
+        <form id="chat-form" class="composer" autocomplete="off">
+          <!-- แถวบน: รูปแนบ (โผล่เฉพาะตอนมีรูป) -->
+          <div id="attachment-preview" class="attachment-preview" aria-label="รูปที่แนบ"></div>
+
+          <!-- แถวล่าง: ปุ่ม +, ช่องพิมพ์, ส่ง -->
+          <div class="composer-row">
+            <button type="button" id="attach-btn" class="icon-btn" title="แนบรูป">＋</button>
+
+            <input
+              id="user-input"
+              type="text"
+              placeholder="ถามเราได้เลย..."
+              autocomplete="off"
+            />
+
+            <button type="submit" id="send-btn" class="send-btn" title="ส่ง">➤</button>
+
+            <input
+              type="file"
+              id="image-input"
+              accept="image/*"
+              multiple
+              hidden
+            />
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/chat.js"></script>
+</body>
+</html>
